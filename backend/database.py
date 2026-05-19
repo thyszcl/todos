@@ -10,7 +10,10 @@ c = conn.cursor()
 c.execute(""" CREATE TABLE IF NOT EXISTS todos(
           id INTEGER PRIMARY KEY AUTOINCREMENT,
           taskName TEXT NOT NULL,
-          deadline TEXT,
+          description TEXT,
+          priority TEXT, 
           status BOOLEAN DEFAULT 0     
 )""")
 # Column Defining Syntax: column_name   DATA_TYPE   CONSTRAINTS   DEFAULT default_value
+# todo column: ID TaskName Desc Priority Status
+
