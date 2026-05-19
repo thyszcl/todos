@@ -15,8 +15,8 @@ class TodoCreate(TodoBase): # template used when user attempts to create todos. 
     pass 
 
 class TodoUpdate(BaseModel):
-    taskName: Optional[str] = Field(description='task name assigned by user') 
-    desc: Optional[str] = Field(description='task name assigned by user')  
-    priority: Optional[str] = Field(description = 'task priority - high med low - set by user') 
-    status: Optional[str] = Field(description = 'task status set by user, boolean value - 0=True 1=False') 
+    taskName: str|None = Field(description='task name assigned by user') 
+    desc: str|None = Field(description='task name assigned by user')  
+    priority: str|None = Field(description = 'task priority - high med low - set by user') 
+    status: str|None = Field(description = 'task status set by user, boolean value - 0=True 1=False') 
 
