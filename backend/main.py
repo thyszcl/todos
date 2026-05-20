@@ -18,6 +18,16 @@ def addtodo(todo: TodoCreate):
     conn.commit()
     return ('todo added')
 
+#GET Todo
+#retrieves all todos from the database, will be presented on app/web page. Any time any change is made to database 
+#this will be called to update data on app/web page. 
+@api.get('/todo')
+def gettodos(todo: Todo):
+    c.execute("SELECT * FROM todos")
+    entries = c.fetchall()
+    for entry in entries:
+        print(entry)
+
 #UPDATE Todo
 #when user chooses to update a todo, they will select on the todo and click the update option. They can then input the fields they want to update, 
 #unchanged fields will be None. The changes are fitted into the schema template and returned together with the todo_id as part of the api. 
@@ -36,4 +46,7 @@ def updatetodo(todo_id:int, todo: TodoUpdate):
 def deletetodo(todo_id:int):
     c.execute("DELETE from todos WHERE ID = ?", (todo_id))
     conn.commit()
+    return ('todo deleted')
+
+
 
