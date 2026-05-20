@@ -16,6 +16,7 @@ def addtodo(todo: TodoCreate):
     query = ("INSERT INTO todos (taskName, desc, priority, status) VALUES(?,?,?,?)")
     c.execute(query,(todo.taskName, todo.desc, todo.priority, todo.status))
     conn.commit()
+    return ('todo added')
 
 #UPDATE Todo
 #when user chooses to update a todo, they will select on the todo and click the update option. They can then input the fields they want to update, 
@@ -23,7 +24,16 @@ def addtodo(todo: TodoCreate):
 #with this info, the database is updated
 @api.put('/todo/{todo_id}')
 def updatetodo(todo_id:int, todo: TodoUpdate):
-    query = ("UPDATE todos SET taskName = COALESCE(?,taskName), desc = COALESCE(?,desc), priority = COALESCE(?,priority), status = COALESCE(?,status), WHERE ID = ?")
+    query = ("UPDATE todos SET taskName = COALESCE(?,taskName), desc = COALESCE(?,desc), priority = COALESCE(?,priority), status = COALESCE(?,status) WHERE ID = ?")
     c.execute(query, (todo.taskName, todo.desc, todo.priority, todo.status, todo_id))
-    conn.commit
-    
+    conn.commit()
+    return ('todo updated')
+
+#DELETE Todo
+#when user chooses to delete a todo, they will click on todo and click the delete option. This will trigger the delete api call that sends the todo_id 
+#to the backend. With this id, the corresponding entry will be deleted from the database
+@api.delete('/todo/{todo_id}')
+def deletetodo(todo_id:int):
+    c.execute("DELETE from todos WHERE ID = ?", (todo_id))
+    conn.commit()
+
