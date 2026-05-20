@@ -1,6 +1,5 @@
 #this file will contain all the pydantic models/schemas to filter/control input from frontend and output to frontend
-from pydantic import BaseModel, Field
-from typing import Optional 
+from pydantic import BaseModel, Field 
 
 class TodoBase(BaseModel):  #base template - contains only user assigned fields
     taskName: str = Field(description='task name assigned by user') 
@@ -15,6 +14,7 @@ class TodoCreate(TodoBase): # template used when user attempts to create todos. 
     pass 
 
 class TodoUpdate(BaseModel):
+    #the fields will either take in a string value or a None value
     taskName: str|None = Field(description='task name assigned by user') 
     desc: str|None = Field(description='task name assigned by user')  
     priority: str|None = Field(description = 'task priority - high med low - set by user') 

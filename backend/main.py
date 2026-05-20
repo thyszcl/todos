@@ -22,11 +22,10 @@ def addtodo(todo: TodoCreate):
 #retrieves all todos from the database, will be presented on app/web page. Any time any change is made to database 
 #this will be called to update data on app/web page. 
 @api.get('/todo')
-def gettodos(todo: Todo):
+def gettodos():
     c.execute("SELECT * FROM todos")
     entries = c.fetchall()
-    for entry in entries:
-        print(entry)
+    return entries
 
 #UPDATE Todo
 #when user chooses to update a todo, they will select on the todo and click the update option. They can then input the fields they want to update, 
@@ -44,7 +43,7 @@ def updatetodo(todo_id:int, todo: TodoUpdate):
 #backend. With the id, the corresponding todo will be updated to change status to 1 = Completed
 @api.put('/tododone/{todo_id}')
 def markasdone(todo_id:int):
-    c.execute("UPDATE todos SET status = '1' WHERE ID = ?", (todo_id))
+    c.execute("UPDATE todos SET status = '1' WHERE ID = ?", (todo_id,))
     conn.commit()
     return ('marked as done')
 
@@ -54,7 +53,7 @@ def markasdone(todo_id:int):
 #to the backend. With this id, the corresponding entry will be deleted from the database
 @api.delete('/todo/{todo_id}')
 def deletetodo(todo_id:int):
-    c.execute("DELETE from todos WHERE ID = ?", (todo_id))
+    c.execute("DELETE from todos WHERE ID = ?", (todo_id,))
     conn.commit()
     return ('todo deleted')
 

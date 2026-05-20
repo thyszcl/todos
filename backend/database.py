@@ -16,11 +16,3 @@ c.execute(""" CREATE TABLE IF NOT EXISTS todos(
 # Column Defining Syntax: column_name   DATA_TYPE   CONSTRAINTS   DEFAULT default_value
 # todo column: ID TaskName Desc Priority Status
 
-def addtodo():
-    pass
-
-def deletetodo():
-    pass
-
-def updatetodo():
-    pass
