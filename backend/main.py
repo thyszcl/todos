@@ -39,6 +39,16 @@ def updatetodo(todo_id:int, todo: TodoUpdate):
     conn.commit()
     return ('todo updated')
 
+#Mark todo as done
+#When user wants to mark todo as done, they will click on todo and select mark as done option. This will trigger the api that sends the todo_id to the
+#backend. With the id, the corresponding todo will be updated to change status to 1 = Completed
+@api.put('/tododone/{todo_id}')
+def markasdone(todo_id:int):
+    c.execute("UPDATE todos SET status = '1' WHERE ID = ?", (todo_id))
+    conn.commit()
+    return ('marked as done')
+
+
 #DELETE Todo
 #when user chooses to delete a todo, they will click on todo and click the delete option. This will trigger the delete api call that sends the todo_id 
 #to the backend. With this id, the corresponding entry will be deleted from the database
